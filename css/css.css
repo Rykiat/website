@@ -346,7 +346,7 @@ blockquote {
   height: auto;
 }
 
-/* АДАПТАЦИЯ ПОД ПЛАНШЕТЫ И ТЕЛЕФОНЫ */
+/* ПОДГОН ПОД ТЕЛЕФОНЫ */
 @media (max-width: 900px) {
   .vertical {
     grid-template-columns: repeat(2, 1fr);
@@ -355,7 +355,7 @@ blockquote {
 
 @media (max-width: 650px) {
   body {
-    padding-top: 85px; /* чуть больше отступ, т.к. меню перенесется в 2 строки */
+    padding-top: 85px; 
   }
 
   .navigation {
