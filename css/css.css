@@ -1,197 +1,151 @@
-.logo {
-  width: 100vw;
-  height: 100px;
-  margin: 0;
-  padding: 0;
-  background-image: url("backng.webp");
-  background-size: cover;
-  background-repeat: no-repeat;
-  background-position: center center;
+* {
+  box-sizing: border-box;
 }
-.logo h1 {
-  margin: 0;
-  padding: 10px 0;
-  color: white;
-  text-align: center;
-  font-size: 50px;
-  font-family: Verdana, sans-serif;
+
+:root {
+  --white: #fff;
+  --black: #263238;
+  --back: var(--white);
+  --front: var(--black);
+  --gap: 2rem;
+  --gap-big: calc(var(--gap) * 2);
+  color: var(--front);
+  scroll-behavior: smooth;
 }
-.border {
-  border: 6px;
-  border-color: black;
-}
+
 body {
   margin: 0;
   padding: 0;
   padding-top: 60px;
+  overflow-x: hidden;
 }
 
-.descrip {
-  padding-left: 10px;
-  margin-top: 5px;
-  margin-right: 5px;
-}
-.descrip > img {
-  right: 20px;
-  top: 20px;
-}
-h2 {
-  padding-left: 20px;
-  margin-top: 5px;
-  margin-bottom: 10px;
-  text-align: center;
-  font-size: 35px;
-  font-family: Verdana, sans-serif;
-}
-h3 {
-  padding-left: 20px;
-  margin-top: 15px;
-  margin-bottom: 15px;
-  font-size: 25px;
-  font-family: Verdana, sans-serif;
-  text-align: center;
-}
-@media (max-width: 600px) {
-  .container {
-    width: 95%;
-    font-size: 16px;
-  }
+img {
+  max-width: 100%;
+  height: auto;
 }
 
-.container {
-  margin: 0 auto;
+/* Шапка и навигация */
+header {
+  --back: #ffffffde;
+  --front: var(--black);
+  position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
+  padding: 10px 15px;
+  background: var(--back);
+  backdrop-filter: blur(5px);
+  z-index: 2;
 }
 
-.moreInf {
-  padding-left: 10px;
+.content {
+  width: 100%;
+  max-width: 1024px;
+  margin: 0 auto;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 25px;
+  justify-content: center;
+  align-items: center;
+  font-size: 22px;
+}
+
 a {
   text-decoration: none;
   color: black;
   font-family: Verdana, sans-serif;
 }
 
-.vertical {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  margin-left: 50px;
-}
-.card > * {
-  margin: 0;
-}
-
-.card > p,
-a {
-  padding-left: 30px;
-}
-.horizontal {
-  display: flex;
-  flex-wrap: wrap; /*перенос на новую строку при нехватке места*/
-  gap: 30px; /*расстояние между карточками*/
-  align-items: flex-start;
-}
-
-.card {
-  display: flex; /*располагает элементы в ряд*/
-  flex-direction: column; /*вертикальное расположение контента*/
-  width: 250px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 15px;
-  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1); /*Тень у карточки*/
-  margin-bottom: 16px;
-  transition: all 0.3s ease;
-  background-color: white;
-}
-
-.card img {
+/* Баннер с названием */
+.logo {
   width: 100%;
-  height: 300px;
-  object-fit: contain; /*изображение пропорционально масштабируется*/
-  border-radius: 5px;
-}
-
-.card h5 {
-  margin: 10px 0 5px 0;
-  font-size: 18px; /*Размер имён актёров*/
-}
-
-.card p {
+  min-height: 100px;
   margin: 0;
-  font-size: 14px;
-  line-height: 1.4; /* межстрочный интервал*/
-  color: #666;
+  padding: 15px;
+  background-image: url("../backng.webp");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.card a:hover {
-  color: #0a65c5;
+.logo h1 {
+  margin: 0;
+  color: white;
+  text-align: center;
+  font-size: 50px;
+  font-family: Verdana, sans-serif;
+}
+
+.border {
+  -webkit-text-stroke: black 1px;
+}
+
+/* Заголовки и текст */
+h2 {
+  padding: 0 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  text-align: center;
+  font-size: 35px;
+  font-family: Verdana, sans-serif;
+}
+
+h3 {
+  padding: 0 15px;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-size: 25px;
+  font-family: Verdana, sans-serif;
+  text-align: center;
+}
+
+p {
+  font-family: Verdana, sans-serif;
+  text-align: justify;
+  margin: 0 30px 15px 30px;
+  line-height: 1.5;
 }
 
 .moreInf p,
 .descrip p {
   font-size: 20px;
 }
-.card > p > a {
-  color: #666;
-}
-.card:hover {
-  transform: scale(1.05);
-}
-.border {
-  -webkit-text-stroke: black 1px;
-}
-header {
-  --back: #ffffffde;
-  --front: var(--black);
 
-  position: fixed;
-  top: 0;
-  width: 100%;
-  padding: var(--gap-h) var(--gap);
-
-  background: var(--back);
-  backdrop-filter: blur(5px);
-  z-index: 2; /* z-index чтобы было поверх контента */
+.descrip {
+  padding: 0 10px;
+  margin-top: 5px;
 }
 
-.navigation {
-  display: grid;
-  gap: 20px;
-  justify-content: var(--main-axis);
-  align-items: var(--second-axis);
-  grid-auto-flow: column;
-  font-size: 26px;
-  --second-axis: center;
+.moreInf {
+  padding: 0 10px;
 }
 
-.content {
-  width: 100vw;
-  max-width: 1024px;
-  margin: 0 auto;
-  height: 50px;
-}
-p {
-  font-family: Verdana, sans-serif;
-  text-align: justify;
-  margin: 0 30px;
-}
 blockquote {
   font-size: 20px;
   font-family: Verdana, sans-serif;
-  color: #555; /*Цвет текста*/
-  border-left: 4px solid #007bff; /*Цвет границы*/
-  padding: 15px 15px;
+  color: #555;
+  border-left: 4px solid #007bff;
+  padding: 15px;
+  margin: 15px 30px;
   background: rgba(0, 123, 255, 0.05);
   border-radius: 0 8px 8px 0;
 }
 
-.mainroli {
-  background-image: url(backng.webp);
-}
-
-.mainroli > h2 {
-  color: white;
+/* Контейнеры и сетки */
+.container {
+  margin: 0 auto;
+  width: 100%;
 }
 
 .cont {
@@ -200,39 +154,126 @@ blockquote {
   margin: 0 auto;
 }
 
+.mainroli {
+  background-image: url("../backng.webp");
+  background-size: cover;
+  background-position: center;
+  padding: 20px 0;
+}
+
+.mainroli > h2 {
+  color: white;
+}
+
+.vertical {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+  justify-items: center;
+}
+
+.horizontal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* Карточки актёров */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 280px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+  background-color: white;
+}
+
+.card > * {
+  margin: 0;
+}
+
+.card img {
+  width: 100%;
+  height: 300px;
+  object-fit: contain;
+  border-radius: 5px;
+}
+
+.card h5 {
+  margin: 10px 0 8px 0;
+  font-size: 18px;
+  font-family: Verdana, sans-serif;
+}
+
+.card p {
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #666;
+  text-align: left;
+}
+
+.card a {
+  padding-left: 0;
+}
+
+.card > p > a {
+  color: #666;
+}
+
+.card a:hover {
+  color: #0a65c5;
+}
+
+.card:hover {
+  transform: scale(1.03);
+}
+
+/* Блоки с кадрами и слайдер */
 .horiz {
   display: grid;
   gap: 2rem;
-  --main-axis: start;
-  --second-axis: center;
-  justify-content: var(--main-axis);
-  align-items: var(--second-axis);
+  justify-content: center;
+  align-items: center;
   grid-auto-flow: column;
 }
+
 .vert {
   display: grid;
   gap: 2rem;
-  --main-axis: start;
-  --second-axis: stretch;
-  align-content: var(--main-axis);
-  justify-items: var(--second-axis);
+  align-content: start;
+  justify-items: stretch;
 }
+
 .main-center {
-  --main-axis: center;
+  justify-content: center;
 }
+
 .second-center {
-  --second-axis: center;
+  align-items: center;
 }
 
 .full-height {
   position: relative;
   min-height: 100vh;
   padding: 2rem;
-  --main-axis: center;
 }
+
 .full-height:not(:last-child) {
   padding-bottom: var(--gap-big);
 }
+
 .full-height:not(:last-child)::after {
   content: "";
   position: absolute;
@@ -243,11 +284,10 @@ blockquote {
   background: #263238;
   clip-path: polygon(0 0, 100% 100%, 0 100%);
 }
-/* Slider */
+
 .slider {
   display: flex;
   align-items: stretch;
-
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -257,7 +297,7 @@ blockquote {
   scroll-snap-align: start;
   flex-shrink: 0;
   width: 100%;
-  padding: 2rem;
+  padding: 1rem;
 }
 
 .slider::-webkit-scrollbar {
@@ -271,43 +311,98 @@ blockquote {
 
 .button {
   position: relative;
-  padding: var(--gap-q) var(--gap-h);
+  padding: 10px 20px;
   background: transparent;
-  border: 10px solid #263238;
+  border: 5px solid #263238;
   cursor: pointer;
 }
+
 .button:hover {
   background-color: #263238;
   color: white;
   transition: 0.2s;
 }
-:root {
-  --white: #fff;
-  --black: #263238;
 
-  --back: var(--white);
-  --front: var(--black);
-
-  --gap: 2rem;
-  --gap-big: calc(var(--gap) * 2);
-  color: var(--front);
-  scroll-behavior: auto;
-}
 .center {
   align-items: center;
   justify-content: center;
   text-align: center;
+  padding: 0 15px;
 }
 
 .center img {
-  width: 800px; /* Увеличиваем картинку */
+  width: 100%;
+  max-width: 800px;
   height: auto;
 }
-/*Scens*/
-.scens {
-  width: 100vw;
-  height: auto;
-}
+
 .center > p {
   text-align: center;
+  margin: 10px auto;
+}
+
+.scens {
+  width: 100%;
+  height: auto;
+}
+
+/* АДАПТАЦИЯ ПОД ПЛАНШЕТЫ И ТЕЛЕФОНЫ */
+@media (max-width: 900px) {
+  .vertical {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  body {
+    padding-top: 85px; /* чуть больше отступ, т.к. меню перенесется в 2 строки */
+  }
+
+  .navigation {
+    font-size: 16px;
+    gap: 10px 15px;
+  }
+
+  .logo h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  h3 {
+    font-size: 20px;
+  }
+
+  p,
+  .moreInf p,
+  .descrip p {
+    font-size: 16px;
+    margin: 0 15px 12px 15px;
+    text-align: left;
+  }
+
+  blockquote {
+    font-size: 16px;
+    margin: 15px;
+  }
+
+  .vertical {
+    grid-template-columns: 1fr; /* на телефоне карточки встают в 1 колонку по центру */
+    padding: 0 15px;
+  }
+
+  .horiz {
+    grid-auto-flow: row; /* колонки перестраиваются друг под друга */
+  }
+
+  .full-height {
+    padding: 1.5rem 1rem;
+    min-height: auto;
+  }
+
+  .slider > .slide {
+    padding: 0.5rem;
+  }
 }
